@@ -1,9 +1,16 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { DataTableFilter } from "@/dataTable/filters/DataTableFilter";
 import type { Filters, Search } from "@/types/dataTable";
 import type { Table } from "@tanstack/react-table";
+import { X } from "lucide-react";
+import { useRef } from "react";
 
 interface DataTableFiltersProps<TData> {
   table: Table<TData>;
@@ -18,18 +25,35 @@ export const DataTableControls = <TData,>({
 }: DataTableFiltersProps<TData>) => {
   const value = table.getState().globalFilter ?? "";
   const setValue = table.setGlobalFilter;
+  const inputRef = useRef<HTMLInputElement>(null);
 
   if (!filters && !search) return null;
 
   return (
     <div className="flex items-center gap-4 pb-4">
       {search && (
-        <Input
-          className="max-w-sm"
-          onChange={(event) => setValue(() => event.target.value)}
-          placeholder={search?.placeholder}
-          value={value}
-        />
+        <InputGroup className="max-w-sm">
+          <InputGroupInput
+            onChange={(event) => setValue(() => event.target.value)}
+            placeholder={search?.placeholder}
+            ref={inputRef}
+            value={value}
+          />
+          {value && (
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                aria-label="Clear search"
+                onClick={() => {
+                  setValue(() => "");
+                  inputRef.current?.focus();
+                }}
+                size="icon-xs"
+              >
+                <X />
+              </InputGroupButton>
+            </InputGroupAddon>
+          )}
+        </InputGroup>
       )}
 
       {filters?.map((filter) => {
