@@ -52,22 +52,24 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@base-ui/react": "^1.8.0",
     "@tailwindcss/postcss": "^4.2.2",
     "@tanstack/match-sorter-utils": "^8.19.4",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "postcss": "^8.5.9",
-    "react-day-picker": "^9.13.2",
+    "react-day-picker": "^10.0.2",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "postcss-cli": "^11.0.1",
     "lucide-react": "^0.574.0",
-    "radix-ui": "^1.4.3",
+    "postcss-cli": "^11.0.1",
+    "shadcn": "^4.21.1",
     "tailwindcss": "^4.2.2",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3"

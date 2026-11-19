@@ -3,6 +3,7 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -52,28 +53,30 @@ export const SelectFilter = <TData,>({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button className="capitalize" variant="outline">
-          {filterText}
-          <ChevronDown />
-        </Button>
+      <DropdownMenuTrigger
+        render={<Button className="capitalize" variant="outline" />}
+      >
+        {filterText}
+        <ChevronDown />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel className="px-2 py-1.5 text-xs text-muted-foreground capitalize">
-          {headerText}
-        </DropdownMenuLabel>
-        {possibleValues.map((option) => {
-          return (
-            <DropdownMenuCheckboxItem
-              checked={columnDef?.getFilterValue() === option.value}
-              className="capitalize"
-              key={option.value}
-              onCheckedChange={() => handleOnChange(option.value)}
-            >
-              {option.label.toLowerCase()}
-            </DropdownMenuCheckboxItem>
-          );
-        })}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2 py-1.5 text-xs text-muted-foreground capitalize">
+            {headerText}
+          </DropdownMenuLabel>
+          {possibleValues.map((option) => {
+            return (
+              <DropdownMenuCheckboxItem
+                checked={columnDef?.getFilterValue() === option.value}
+                className="capitalize"
+                key={option.value}
+                onCheckedChange={() => handleOnChange(option.value)}
+              >
+                {option.label.toLowerCase()}
+              </DropdownMenuCheckboxItem>
+            );
+          })}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -40,14 +40,16 @@ export const DateFilter = <TData,>({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          className="w-56 justify-between font-normal capitalize"
-          variant="outline"
-        >
-          {filterText}
-          <ChevronDown />
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            className="w-56 justify-between font-normal capitalize"
+            variant="outline"
+          />
+        }
+      >
+        {filterText}
+        <ChevronDown />
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar
