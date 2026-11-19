@@ -26,7 +26,7 @@ export const DateFilter = <TData,>({
 
   const hasFilter = columnDef?.getFilterValue();
   const filterText =
-    hasFilter && dateRange && dateRange.from && dateRange.to
+    hasFilter && dateRange?.from && dateRange.to
       ? `${format(dateRange.from, "P", {
           locale: pt,
         })} - ${format(dateRange.to, "P", {
